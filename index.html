@@ -1,9 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IE">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Past Papers — Examinations.ie</title>
+  <title>Past Papers · Irish state examinations</title>
+  <meta name="description" content="Find Junior Cycle and Leaving Certificate papers, marking schemes and audio from examinations.ie by subject, year, level and language.">
+  <meta name="theme-color" content="#f6f5f2">
+  <link rel="icon" type="image/svg+xml" href="paper.svg">
+  <link rel="canonical" href="https://past-irish-examinations.vivantaneja.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IE">
+  <meta property="og:site_name" content="Past Papers">
+  <meta property="og:url" content="https://past-irish-examinations.vivantaneja.com/">
+  <meta property="og:title" content="Past Papers · Irish state examinations">
+  <meta property="og:description" content="Find Junior Cycle and Leaving Certificate papers, marking schemes and audio from examinations.ie by subject, year, level and language.">
+  <meta property="og:image" content="https://past-irish-examinations.vivantaneja.com/preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Past Papers. Junior Cycle and Leaving Certificate exam papers and marking schemes.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Past Papers · Irish state examinations">
+  <meta name="twitter:description" content="Find Junior Cycle and Leaving Certificate papers, marking schemes and audio from examinations.ie by subject, year, level and language.">
+  <meta name="twitter:image" content="https://past-irish-examinations.vivantaneja.com/preview.png">
+  <meta name="twitter:image:alt" content="Past Papers. Junior Cycle and Leaving Certificate exam papers and marking schemes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -11,15 +31,15 @@
 </head>
 <body>
   <header class="site-header">
-    <h1>Past Papers</h1>
-    <p class="tagline">A simpler way to find exam papers from <a href="https://www.examinations.ie/exammaterialarchive/" target="_blank" rel="noopener">examinations.ie</a></p>
+    <h1><img src="paper.svg" width="42" height="42" alt="">Past Papers</h1>
+    <p class="tagline">Find Irish exam papers and marking schemes from <a href="https://www.examinations.ie/exammaterialarchive/" target="_blank" rel="noopener">examinations.ie</a></p>
   </header>
 
   <main>
     <section class="filters" aria-label="Filter papers">
       <label>
         <span>Examination</span>
-        <select id="course" aria-label="Examination">
+        <select id="course" aria-label="Examination" disabled>
           <option value="" selected>Select examination</option>
           <option value="jc">Junior Cycle / Junior Certificate</option>
           <option value="lc">Leaving Certificate</option>
@@ -59,9 +79,13 @@
     </section>
 
     <section class="results" aria-live="polite">
-      <div id="results-loading" class="results-loading hidden" aria-live="polite">
+      <div id="results-loading" class="results-loading hidden">
         <span class="spinner" aria-hidden="true"></span>
-        <span>Loading…</span>
+        <span>Loading exam catalogue…</span>
+      </div>
+      <div id="results-error" class="results-empty hidden" role="alert">
+        <p>We couldn’t load the exam catalogue. Check your connection or visit the <a href="https://www.examinations.ie/exammaterialarchive/">official archive</a>.</p>
+        <button id="retry" type="button">Try again</button>
       </div>
       <div id="results-empty" class="results-empty hidden">
         <p>No papers found for this combination.</p>

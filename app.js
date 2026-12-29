@@ -282,6 +282,10 @@
   }
 
   function init() {
+    var error = document.getElementById('results-error');
+    var retry = document.getElementById('retry');
+    var retrying = document.activeElement === retry;
+    error.classList.add('hidden');
     showLoading(true);
     fetch('data.json', { cache: 'no-cache' })
       .then(function (r) {
@@ -291,16 +295,21 @@
       .then(function (json) {
         data = json;
         showLoading(false);
+        var course = document.getElementById('course');
+        course.disabled = false;
         populateSubjects();
         bindFilters();
+        if (retrying) course.focus();
       })
       .catch(function (err) {
         showLoading(false);
-        var empty = document.getElementById('results-empty');
-        if (empty) {
-          empty.innerHTML = '<p>Failed to load data. Serve this page from a local server (e.g. <code>python3 -m http.server</code>) so <code>data.json</code> can be loaded.</p>';
-          empty.classList.remove('hidden');
+        if (location.protocol === 'file:') {
+          error.querySelector('p').innerHTML = 'To load <code>data.json</code>, serve this folder over HTTP. Run <code>python3 -m http.server</code> and open <a href="http://localhost:8000/">localhost:8000</a>.';
+          retry.hidden = true;
         }
+        error.classList.remove('hidden');
+        retry.onclick = init;
+        if (retrying) retry.focus();
         console.error(err);
       });
   }
