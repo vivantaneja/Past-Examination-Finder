@@ -88,6 +88,7 @@
       li.appendChild(a);
       list.appendChild(li);
     });
+    return list.childElementCount;
   }
 
   function updateResults() {
@@ -98,6 +99,7 @@
     var langCode = document.getElementById('language').value;
     var materialType = document.getElementById('materialType').value;
 
+    document.getElementById('clear-filters').hidden = !course;
     showLoading(false);
     showEmpty(false);
     showList(false);
@@ -107,10 +109,11 @@
     }
 
     var papers = getEntries(course, subjectName, year, level, langCode, materialType);
-    if (papers.length === 0) {
+    var count = renderPapers(papers, year);
+    if (!count) {
       showEmpty(true);
     } else {
-      renderPapers(papers, year);
+      document.querySelector('.results-title').textContent = count + (count === 1 ? ' paper' : ' papers');
       showList(true);
     }
   }
@@ -133,7 +136,8 @@
       opt.textContent = id;
       select.appendChild(opt);
     });
-    select.value = subjects.indexOf(currentSubject) !== -1 ? currentSubject : '';
+    select.value = subjects.indexOf(currentSubject) !== -1 ? currentSubject :
+      select.options.length === 2 ? select.options[1].value : '';
     populateYears();
   }
 
@@ -156,7 +160,8 @@
       opt.textContent = y;
       select.appendChild(opt);
     });
-    select.value = years.indexOf(currentYear) !== -1 ? currentYear : '';
+    select.value = years.indexOf(currentYear) !== -1 ? currentYear :
+      select.options.length === 2 ? select.options[1].value : '';
     populateLevels();
   }
 
@@ -181,7 +186,8 @@
       opt.textContent = l;
       select.appendChild(opt);
     });
-    select.value = levels.indexOf(currentLevel) !== -1 ? currentLevel : '';
+    select.value = levels.indexOf(currentLevel) !== -1 ? currentLevel :
+      select.options.length === 2 ? select.options[1].value : '';
     populateLanguages();
   }
 
@@ -214,7 +220,8 @@
       opt.textContent = LANGUAGES[code] || code;
       select.appendChild(opt);
     });
-    select.value = codes.indexOf(currentLang) !== -1 ? currentLang : '';
+    select.value = codes.indexOf(currentLang) !== -1 ? currentLang :
+      select.options.length === 2 ? select.options[1].value : '';
     populateMaterialTypes();
   }
 
@@ -252,11 +259,19 @@
       }
     });
 
-    select.value = types.has(currentType) ? currentType : '';
+    select.value = types.has(currentType) ? currentType :
+      select.options.length === 2 ? select.options[1].value : '';
     updateResults();
   }
 
   function bindFilters() {
+    var course = document.getElementById('course');
+    document.getElementById('clear-filters').addEventListener('click', function () {
+      course.options[0].disabled = false;
+      course.value = '';
+      populateSubjects();
+      course.focus();
+    });
     ['course', 'subject', 'year', 'level', 'language', 'materialType'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) {

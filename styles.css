@@ -338,3 +338,20 @@ a {
   .papers-list a,
   .footer a { transition: none; }
 }
+
+#clear-filters {
+  margin-top: var(--space-sm);
+  padding: 0 var(--space-xs);
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-accent);
+  font: 600 1rem var(--font-sans);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#clear-filters:hover { color: var(--color-accent-hover); }
+button { white-space: nowrap; }
+.results-title, code { font-variant-numeric: tabular-nums slashed-zero; }

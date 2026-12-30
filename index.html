@@ -78,8 +78,10 @@
       </label>
     </section>
 
-    <section class="results" aria-live="polite">
-      <div id="results-loading" class="results-loading hidden">
+    <button id="clear-filters" type="button" hidden>Clear filters</button>
+
+    <section class="results" aria-label="Results">
+      <div id="results-loading" role="status" class="results-loading hidden">
         <span class="spinner" aria-hidden="true"></span>
         <span>Loading exam catalogue…</span>
       </div>
@@ -87,11 +89,11 @@
         <p>We couldn’t load the exam catalogue. Check your connection or visit the <a href="https://www.examinations.ie/exammaterialarchive/">official archive</a>.</p>
         <button id="retry" type="button">Try again</button>
       </div>
-      <div id="results-empty" class="results-empty hidden">
+      <div id="results-empty" role="status" class="results-empty hidden">
         <p>No papers found for this combination.</p>
       </div>
       <div id="results-list" class="results-list hidden">
-        <h2 class="results-title">Papers</h2>
+        <h2 class="results-title" aria-live="polite" aria-atomic="true">Papers</h2>
         <ul id="papers-list" class="papers-list"></ul>
       </div>
     </section>
